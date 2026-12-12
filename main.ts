@@ -1,17 +1,21 @@
 // Write the Letter a Friend Needs After Their First Crypto Mistake
 // Node 22 standard library only. Writes one short letter (1-700
 // characters) to entry.txt in MAKEFUN_OUTPUT_DIR, or /output by default.
+// The letter opens on a 2 a.m. screenshot, admits the writer's own
+// wrong-network mistake, and hands over one rule: write the reason for
+// entering and the acceptable loss in your notes, and screenshot it to
+// a friend before buying.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const letter = `Hey, love. I know that hot, sick feeling — refreshing your wallet, hoping the balance changes back, wanting to fix it tonight before anyone knows. I've sat there at 2 a.m. doing the same maths.
+const letter = `Hey. That screenshot you sent at 2 a.m. — I recognised the feeling before I even read the numbers.
 
-Please don't make a second transfer to undo the first. That's how my small mistake became the expensive one. Ignore anyone in your DMs promising recovery for a fee.
+My first mistake was sending money on the wrong network. I watched it confirm, block after block, knowing nothing would pull it back. I refreshed anyway, for an hour.
 
-Tonight, save the transaction hash, address, amount, and time, then write what happened, in order. Eat something, put your phone in another room, and sleep.
+Here's the one rule I actually keep, and I'm handing it to you: before you buy, write in your notes why you're entering and the loss you can accept, then send me a screenshot. If the reason won't fit in one calm sentence, don't enter.
 
-Tomorrow, call me before you click anything. We'll read it together, slowly. You made a bad transfer; you are not a bad person. I'm not going anywhere.`;
+Friday noodles, same as always, phones face-down on the table, your extra egg on me. You're still the same person you were before that screenshot — and I'm still coming hungry.`;
 
 function validateLetter(text: string): number {
   const characters = [...text].length;
