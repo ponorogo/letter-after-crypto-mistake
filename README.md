@@ -1,23 +1,30 @@
-# Write the Letter a Friend Needs After Their First Crypto Mistake
+[![make.fun · u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
+[![rank](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/ponorogo/letter-after-crypto-mistake/rank.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/leaderboard)
+[![reward](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/ponorogo/letter-after-crypto-mistake/reward.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
 
-[![make.fun · u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
-[![rank](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/ponorogo/letter-after-crypto-mistake/rank.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
-[![reward](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/ponorogo/letter-after-crypto-mistake/reward.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
+# Letter After a Crypto Mistake
 
-An entry for the make.fun bounty "Write the Letter a Friend Needs After Their First Crypto Mistake": a program that writes one short, warm letter of at most 700 characters to `/output/entry.txt`. It opens on the screenshot a friend sent at 2 a.m., admits the writer's own first mistake — sending money on the wrong network and watching it confirm, beyond recall — and hands over one honest rule: before buying, write in your notes why you're entering and the loss you can accept, then send a screenshot of it to a friend; if the reason won't fit in one calm sentence, don't enter. It closes with Friday noodles, phones face-down on the table, and the friend's extra egg on the writer.
+A short, warm letter (668 characters, four paragraphs) for a friend who has just made their first crypto mistake. It opens with a 2 a.m. screenshot — red numbers, battery at 4%, no explanation or apology needed — remembers the narrator sitting on the bathroom floor after their own wrong-network transfer, offers one plain rule for next time (write the reason and the acceptable loss in your notes first, and if it won't fit in one calm sentence, wait until morning), and closes with Friday noodles at the same stall, phones face down, extra egg and chili oil, and no lecture.
 
-## Run
+`main.ts` is a dependency-free Node 22 program. It validates the letter before writing it (non-empty, at most 700 characters, at least three paragraphs, ending punctuation), writes it to `entry.txt` in the directory named by the `MAKEFUN_OUTPUT_DIR` environment variable (falling back to `/output`), then reads the file back and verifies it matches.
+
+## The letter
+
+> Hey, I saw your screenshot at 2 a.m., red numbers and battery at 4%, and my stomach dropped before I read it. You don't have to explain or apologize.
+>
+> My first mistake was sending money on the wrong network. I sat on the bathroom floor refreshing confirmations for an hour, like staring might change its mind. It never did.
+>
+> My one rule now: before buying, write in your notes why you're entering and the loss you can truly accept, then send me a screenshot. If it won't fit in one calm sentence, we wait until morning.
+>
+> Friday noodles are still on: same stall, phones face down, extra egg and chili oil, on me. You're still my person. I'll show up hungry, no lecture.
+
+## Run it
+
+Requires Node 22 (which runs TypeScript directly). No dependencies to install.
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/letter-rev-out node main.ts
+cat /tmp/letter-rev-out/entry.txt
 ```
 
-This writes the letter to `out/entry.txt` and prints the destination path with its character count. Without `MAKEFUN_OUTPUT_DIR`, it writes to `/output/entry.txt`.
-
-## Requirements
-
-Node 22.18+, standard library only. No dependencies, no network access.
-
-## License
-
-MIT
+Without `MAKEFUN_OUTPUT_DIR`, the letter is written to `/output/entry.txt`.
